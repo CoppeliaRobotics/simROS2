@@ -93,37 +93,33 @@ add_dependencies(simROS2 generate_ros_code)
 target_include_directories(simROS2 PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>)
-target_link_libraries(simROS2 PRIVATE Boost::boost)
-#ament_target_dependencies(simROS2 rclcpp)
-ament_target_dependencies(
-    simROS2
-    PUBLIC
-    diagnostic_msgs
-    geometry_msgs
-    lifecycle_msgs
-    map_msgs
-    nav_msgs
-    pendulum_msgs
-    rosgraph_msgs
-    sensor_msgs
-    shape_msgs
-    std_msgs
-    stereo_msgs
-    tf2_geometry_msgs
-    tf2_msgs
-    trajectory_msgs
-    unique_identifier_msgs
-    visualization_msgs
-    std_srvs
-    example_interfaces
-)
+target_link_libraries(simROS2 PUBLIC
+  Boost::headers
+  diagnostic_msgs::diagnostic_msgs
+  geometry_msgs::geometry_msgs
+  lifecycle_msgs::lifecycle_msgs
+  map_msgs::map_msgs
+  nav_msgs::nav_msgs
+  pendulum_msgs::pendulum_msgs
+  rosgraph_msgs::rosgraph_msgs
+  sensor_msgs::sensor_msgs
+  shape_msgs::shape_msgs
+  std_msgs::std_msgs
+  stereo_msgs::stereo_msgs
+  tf2_geometry_msgs::tf2_geometry_msgs
+  tf2_msgs::tf2_msgs
+  trajectory_msgs::trajectory_msgs
+  unique_identifier_msgs::unique_identifier_msgs
+  visualization_msgs::visualization_msgs
+  std_srvs::std_srvs
+  example_interfaces::example_interfaces)
+
 if(image_transport_FOUND)
-    ament_target_dependencies(
-        simROS2
-        PUBLIC
-        image_transport
-    )
+  target_link_libraries(simROS2 PUBLIC
+    image_transport::image_transport)
 endif()
+
+
 
 # Causes the visibility macros to use dllexport rather than dllimport,
 # which is appropriate when building the dll but not consuming it.
