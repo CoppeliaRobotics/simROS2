@@ -1,5 +1,5 @@
 #include <ros_msg_builtin_io.h>
-#include <simPlusPlus/Lib.h>
+#include <simPlusPlus-2/Lib.h>
 #include <iostream>
 #include <stubs.h>
 

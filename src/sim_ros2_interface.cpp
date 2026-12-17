@@ -1,5 +1,5 @@
-#include <simPlusPlus/Plugin.h>
-#include <simPlusPlus/Handles.h>
+#include <simPlusPlus-2/Plugin.h>
+#include <simPlusPlus-2/Handles.h>
 #include <stubs.h>
 #include <callbacks.h>
 #include <sim_ros2_interface.h>
@@ -150,15 +150,8 @@ public:
     {
         if(sim::getSimulationState() == sim_simulation_stopped)
             return false;
-        int property = sim::getScriptInt32Param(scriptHandle, sim_scriptintparam_type);
-#if SIM_PROGRAM_FULL_VERSION_NB <= 4010003
-        if(property & sim_scripttype_threaded)
-            property -= sim_scripttype_threaded;
-#else
-        if(property & sim_scripttype_threaded_old)
-            property -= sim_scripttype_threaded_old;
-#endif
-        if(property == sim_scripttype_addon || property == sim_scripttype_addonfunction || property == sim_scripttype_customization)
+        std::string t = sim::getStringProperty(scriptHandle, "script.type");
+        if(t == "addon" || t == "customization")
             return false;
         return true;
     }
@@ -949,9 +942,9 @@ public:
     {
         rclcpp::init(0, nullptr);
 
-        auto node_name = sim::getNamedStringParam("ROS2Interface.nodeName");
+        auto node_name = sim::getStringProperty(sim_handle_app, "namedParam.ROS2Interface.nodeName", "sim_ros2_interface");
 
-        node = rclcpp::Node::make_shared(node_name.value_or("sim_ros2_interface"));
+        node = rclcpp::Node::make_shared(*node_name);
 
         tfbr = new tf2_ros::TransformBroadcaster(node);
 #if image_transport_FOUND
