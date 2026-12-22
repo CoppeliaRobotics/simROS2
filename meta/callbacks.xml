@@ -1063,7 +1063,7 @@
         <params>
         </params>
         <return>
-            <param name="result" type="table" item-type="string">
+            <param name="result" type="string[]">
                 <description>the list of supported interfaces</description>
             </param>
         </return>
