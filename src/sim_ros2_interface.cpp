@@ -56,26 +56,6 @@ public:
         rclcpp::spin_some(node);
     }
 
-    void onMainScriptAboutToBeCalled(int &out)
-    {
-        int stopSimulationRequestCounter = sim::getInt32Param(sim_intparam_stop_request_counter);
-        bool doNotRun = sim::getBoolParam(sim_boolparam_rosinterface_donotrunmainscript);
-        if(doNotRun > 0)
-        {
-            if(previousStopSimulationRequestCounter == -1)
-                previousStopSimulationRequestCounter = stopSimulationRequestCounter;
-            if(previousStopSimulationRequestCounter == stopSimulationRequestCounter)
-                out = 0; // this tells CoppeliaSim that we don't wanna execute the main script
-        }
-        else
-            previousStopSimulationRequestCounter = -1;
-    }
-
-    void onSimulationAboutToStart()
-    {
-        previousStopSimulationRequestCounter = -1;
-    }
-
     void onScriptStateAboutToBeDestroyed(int scriptHandle, long long scriptUid)
     {
         for(auto subscriptionProxy : subscriptionHandles.find(scriptHandle))
@@ -978,8 +958,6 @@ public:
     }
 
 private:
-    int previousStopSimulationRequestCounter = -1;
-
     rclcpp::Node::SharedPtr node = nullptr;
     rclcpp::SyncParametersClient::SharedPtr params_client = nullptr;
 

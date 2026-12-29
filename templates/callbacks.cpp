@@ -1,4 +1,4 @@
-#include <simPlusPlus/Lib.h>
+#include <simPlusPlus-2/Lib.h>
 #include <callbacks.h>
 #include <stubs.h>
 #include <cstring>
